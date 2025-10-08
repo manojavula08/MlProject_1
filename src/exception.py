@@ -1,5 +1,5 @@
 import sys
-from logger import logging
+from src.logger import logging
 def custom_error_message(error, error_details:sys):
     _, _, error_tb = error_details.exc_info()
     line_number = error_tb.tb_lineno
@@ -16,13 +16,4 @@ class ErrorException(Exception):
     def __str__(self):
         return self.error_message   
     
-if __name__ == '__main__':
-    try:
-        result = 10/0
-    except Exception as e:
-        logging.info("loging started")
-        logging.error(str(e))
-        raise ErrorException(e, sys)
-    finally:
-        
-        logging.info("Logging ended")
+
